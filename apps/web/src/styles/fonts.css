@@ -1,0 +1,30 @@
+/* AURA Typeface — General Sans (self-hosted).
+   Drop the following files into public/fonts/ (woff2, licensed for self-hosting):
+   GeneralSans-Regular.woff2  (400)
+   GeneralSans-Medium.woff2   (500)
+   GeneralSans-Semibold.woff2 (600)
+   Until then, the stack falls back to system fonts — global.css never breaks. */
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

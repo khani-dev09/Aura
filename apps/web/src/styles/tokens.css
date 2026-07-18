@@ -1,0 +1,70 @@
+/* AURA Design Tokens — theme-agnostic CSS variables.
+   Generated from src/design-tokens/*.ts — keep values in sync by hand
+   until a build-time generator is added; these are the same numbers. */
+
+:root {
+  /* Spacing (8pt system) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-moderate: 350ms;
+  --duration-slow: 500ms;
+  --duration-cinematic: 700ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Typography */
+  --font-base: 'General Sans', -apple-system, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --text-display-title: clamp(2.25rem, 1.9rem + 1.5vw, 3.5rem);
+  --text-page-title: clamp(1.75rem, 1.55rem + 0.8vw, 2.5rem);
+  --text-section-title: clamp(1.25rem, 1.15rem + 0.4vw, 1.625rem);
+  --text-card-title: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-caption: 0.8125rem;
+  --text-metadata: 0.75rem;
+  --text-journal: 1.0625rem;
+
+  /* Glass — surface levels (theme-independent blur/saturation) */
+  --glass-blur-surface: 16px;
+  --glass-blur-elevated: 24px;
+  --glass-blur-modal: 32px;
+  --glass-blur-nav: 28px;
+  --glass-blur-overlay: 40px;
+  --glass-saturation: 150%;
+
+  /* Safe area (mobile shell) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Z-index scale */
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+}

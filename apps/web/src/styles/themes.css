@@ -1,0 +1,95 @@
+/* AURA Themes — light (default) and dark (primary experience, per Chapter 2).
+   Colors are expressed as R G B channels so Tailwind can apply them with
+   opacity modifiers: rgb(var(--color-text-primary) / <alpha-value>). */
+
+:root,
+:root[data-theme='light'] {
+  --color-background: 247 242 234;
+  --color-background-elevated: 251 248 243;
+  --color-surface-glass: 255 255 255;
+  --surface-glass-alpha: 0.55;
+  --surface-glass-elevated-alpha: 0.72;
+  --surface-modal-alpha: 0.86;
+  --surface-nav-alpha: 0.65;
+  --color-overlay: 43 38 33;
+  --overlay-alpha: 0.4;
+
+  --color-border: 43 38 33;
+  --border-alpha: 0.08;
+  --border-strong-alpha: 0.14;
+
+  --color-text-primary: 43 38 33;
+  --color-text-secondary: 107 98 89;
+  --color-text-tertiary: 156 145 134;
+
+  --color-accent: 184 134 59; /* gold.light */
+  --color-danger: 162 84 59;
+  --color-success: 76 143 111;
+
+  --shadow-1: 0 1px 2px rgba(43, 38, 33, 0.04), 0 2px 6px rgba(43, 38, 33, 0.03);
+  --shadow-2: 0 2px 4px rgba(43, 38, 33, 0.05), 0 6px 16px rgba(43, 38, 33, 0.05);
+  --shadow-3: 0 4px 10px rgba(43, 38, 33, 0.06), 0 12px 28px rgba(43, 38, 33, 0.07);
+  --shadow-4: 0 8px 20px rgba(43, 38, 33, 0.07), 0 20px 48px rgba(43, 38, 33, 0.09);
+  --shadow-5: 0 12px 32px rgba(43, 38, 33, 0.09), 0 32px 72px rgba(43, 38, 33, 0.12);
+  --glow-accent: 0 0 0 1px rgba(184, 134, 59, 0.25), 0 4px 16px rgba(184, 134, 59, 0.25);
+
+  --noise-opacity: 0.02;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-background: 10 10 13;
+  --color-background-elevated: 17 17 20;
+  --color-surface-glass: 30 30 35;
+  --surface-glass-alpha: 0.55;
+  --surface-glass-elevated-alpha: 0.65;
+  --surface-modal-alpha: 0.88;
+  --surface-nav-alpha: 0.7;
+  --color-overlay: 0 0 0;
+  --overlay-alpha: 0.55;
+
+  --color-border: 245 241 234;
+  --border-alpha: 0.08;
+  --border-strong-alpha: 0.14;
+
+  --color-text-primary: 245 241 234;
+  --color-text-secondary: 184 178 168;
+  --color-text-tertiary: 124 118 108;
+
+  --color-accent: 217 167 92; /* gold.dark */
+  --color-danger: 204 125 98;
+  --color-success: 123 194 157;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-3: 0 4px 10px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.32);
+  --shadow-4: 0 8px 20px rgba(0, 0, 0, 0.4), 0 20px 48px rgba(0, 0, 0, 0.38);
+  --shadow-5: 0 12px 32px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.42);
+  --glow-accent: 0 0 0 1px rgba(217, 167, 92, 0.3), 0 4px 20px rgba(217, 167, 92, 0.35);
+
+  --noise-opacity: 0.035;
+  color-scheme: dark;
+}
+
+/* Accent override hook — Chapter 2: "only one accent color should dominate."
+   Settings can set data-accent on <html> to swap the active accent without
+   touching anything else. */
+:root[data-accent='violet'] { --color-accent: 122 110 184; }
+:root[data-theme='dark'][data-accent='violet'] { --color-accent: 167 155 224; }
+:root[data-accent='blue'] { --color-accent: 74 112 176; }
+:root[data-theme='dark'][data-accent='blue'] { --color-accent: 127 160 218; }
+:root[data-accent='cyan'] { --color-accent: 62 147 155; }
+:root[data-theme='dark'][data-accent='cyan'] { --color-accent: 109 194 202; }
+:root[data-accent='emerald'] { --color-accent: 76 143 111; }
+:root[data-theme='dark'][data-accent='emerald'] { --color-accent: 123 194 157; }
+
+/* Reduced-transparency fallback (Architecture V3.2 §7): replaces glass
+   blur/alpha with solid, high-contrast surfaces using the same tokens. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface-glass-alpha: 1;
+    --surface-glass-elevated-alpha: 1;
+    --surface-modal-alpha: 1;
+    --surface-nav-alpha: 1;
+  }
+}
